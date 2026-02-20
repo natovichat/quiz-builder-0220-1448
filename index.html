@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Quiz Builder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="logo">🎯 Quiz Builder</h1>
+            <nav class="nav" role="navigation" aria-label="Main navigation">
+                <button id="nav-library" class="nav-btn active" aria-label="View quiz library">
+                    📚 Library
+                </button>
+                <button id="nav-create" class="nav-btn" aria-label="Create new quiz">
+                    ➕ Create Quiz
+                </button>
+                <button id="nav-take" class="nav-btn hidden" aria-label="Take quiz">
+                    📝 Take Quiz
+                </button>
+            </nav>
+        </header>
+
+        <!-- Quiz Library View -->
+        <main id="library-view" class="view active" role="main">
+            <div class="view-header">
+                <h2>Your Quizzes</h2>
+                <p class="subtitle">Select a quiz to take or create a new one</p>
+            </div>
+            <div id="quiz-gallery" class="quiz-gallery" role="list" aria-label="Available quizzes">
+                <!-- Quiz cards will be dynamically inserted here -->
+                <div class="empty-state">
+                    <div class="empty-icon">📝</div>
+                    <p>No quizzes yet. Create your first quiz!</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Create Quiz View -->
+        <section id="create-view" class="view" role="region" aria-labelledby="create-heading">
+            <div class="view-header">
+                <h2 id="create-heading">Create New Quiz</h2>
+                <p class="subtitle">Build your custom quiz with multiple-choice questions</p>
+            </div>
+
+            <form id="quiz-form" class="quiz-form">
+                <!-- Quiz Metadata -->
+                <div class="form-section">
+                    <div class="form-group">
+                        <label for="quiz-title">Quiz Title</label>
+                        <input type="text" id="quiz-title" placeholder="Enter quiz title" required aria-required="true">
+                    </div>
+                    <div class="form-group">
+                        <label for="quiz-description">Description</label>
+                        <textarea id="quiz-description" placeholder="Brief description (optional)" rows="2"></textarea>
+                    </div>
+                </div>
+
+                <!-- Questions Container -->
+                <div id="questions-container" class="questions-container">
+                    <h3>Questions</h3>
+                    <!-- Questions will be dynamically added here -->
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="add-question-btn" class="btn btn-secondary">
+                        ➕ Add Question
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        💾 Save Quiz
+                    </button>
+                    <button type="button" id="cancel-create-btn" class="btn btn-outline">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Take Quiz View -->
+        <section id="take-view" class="view" role="region" aria-labelledby="take-heading">
+            <div class="view-header">
+                <h2 id="take-heading">Take Quiz</h2>
+                <div id="quiz-meta" class="quiz-meta">
+                    <!-- Quiz title and description -->
+                </div>
+            </div>
+
+            <div id="quiz-progress" class="quiz-progress">
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+                <p id="progress-text" class="progress-text">Question 1 of X</p>
+            </div>
+
+            <div id="question-container" class="question-container">
+                <!-- Current question will be displayed here -->
+            </div>
+
+            <div class="quiz-actions">
+                <button id="prev-btn" class="btn btn-secondary" disabled>
+                    ← Previous
+                </button>
+                <button id="next-btn" class="btn btn-primary">
+                    Next →
+                </button>
+                <button id="submit-quiz-btn" class="btn btn-success hidden">
+                    ✓ Submit Quiz
+                </button>
+            </div>
+        </section>
+
+        <!-- Results View -->
+        <section id="results-view" class="view" role="region" aria-labelledby="results-heading">
+            <div class="view-header">
+                <h2 id="results-heading">Quiz Results</h2>
+            </div>
+
+            <div id="results-container" class="results-container">
+                <div class="score-display">
+                    <div id="score-circle" class="score-circle">
+                        <span id="score-percentage" class="score-percentage">0%</span>
+                    </div>
+                    <p id="score-text" class="score-text">0 out of 0 correct</p>
+                </div>
+
+                <div id="answers-review" class="answers-review">
+                    <!-- Detailed answer review will be shown here -->
+                </div>
+
+                <div class="results-actions">
+                    <button id="retake-btn" class="btn btn-primary">
+                        🔄 Retake Quiz
+                    </button>
+                    <button id="back-to-library-btn" class="btn btn-secondary">
+                        📚 Back to Library
+                    </button>
+                    <button id="share-btn" class="btn btn-outline">
+                        🔗 Share Quiz
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Share Modal -->
+        <div id="share-modal" class="modal hidden" role="dialog" aria-labelledby="share-modal-title" aria-modal="true">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="share-modal-title">Share Quiz</h3>
+                    <button class="modal-close" aria-label="Close share dialog">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p>Share this quiz link:</p>
+                    <div class="share-link-container">
+                        <input type="text" id="share-link" readonly aria-label="Quiz share link">
+                        <button id="copy-link-btn" class="btn btn-small">
+                            📋 Copy
+                        </button>
+                    </div>
+                    <p class="share-note">Anyone with this link can take your quiz!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast hidden" role="alert" aria-live="polite"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
